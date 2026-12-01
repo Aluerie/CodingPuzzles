@@ -1,7 +1,7 @@
 """Command line helper: start a new Advent of Code day or download its input.
 
-``uv run aoc new 2026 1`` creates the Python and Rust solution files for that day from templates and
-downloads the input if ``AOC_SESSION`` is set. ``uv run aoc fetch 2026 1`` only downloads the input.
+``uv run aoc new 26 1`` creates the Python and Rust solution files for that day from templates and
+downloads the input if ``AOC_SESSION`` is set. ``uv run aoc fetch 26 1`` only downloads the input.
 """
 
 from __future__ import annotations
@@ -99,15 +99,19 @@ def write_new(path: Path, content: str) -> None:
 
 
 def new(year: int, day: int) -> None:
-    """Create the Python and Rust files for a day and try to download its input."""
-    year_dir = ROOT / "python" / "aoc" / f"y{year}"
+    """Create the Python and Rust files for a day and try to download its input.
+
+    Files are named by the last two digits of the year, e.g. ``y26/d01.py`` and ``y26d01.rs`` for 2026.
+    """
+    short = f"y{year % 100:02}"
+    year_dir = ROOT / "python" / "aoc" / short
     write_new(year_dir / "__init__.py", "")
     write_new(year_dir / f"d{day:02}.py", PYTHON_TEMPLATE.format(year=year, day=day))
-    write_new(ROOT / "rust" / "aoc" / "src" / "bin" / f"y{year}d{day:02}.rs", RUST_TEMPLATE.format(year=year, day=day))
+    write_new(ROOT / "rust" / "aoc" / "src" / "bin" / f"{short}d{day:02}.rs", RUST_TEMPLATE.format(year=year, day=day))
     if os.environ.get("AOC_SESSION"):
         fetch(year, day)
     else:
-        print("AOC_SESSION is not set, so the input was not downloaded.")
+        print("AOC_SESSION is not set in .env, so the input was not downloaded.")
 
 
 def fetch(year: int, day: int) -> None:
@@ -123,10 +127,11 @@ def fetch(year: int, day: int) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=["new", "fetch"])
-    parser.add_argument("year", type=int)
+    parser.add_argument("year", type=int, help="full or two-digit year, e.g. 2026 or 26")
     parser.add_argument("day", type=int)
     args = parser.parse_args()
-    {"new": new, "fetch": fetch}[args.command](args.year, args.day)
+    year = args.year + 2000 if args.year < 100 else args.year
+    {"new": new, "fetch": fetch}[args.command](year, args.day)
     return 0
 
 

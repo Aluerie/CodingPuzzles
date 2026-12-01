@@ -3,7 +3,9 @@ name = "coding-puzzles"
 version = "0.1.0"
 description = "Python solutions to Advent of Code, LeetCode and other puzzles"
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 aoc = "aoc.cli:main"

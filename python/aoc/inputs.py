@@ -6,9 +6,14 @@ import os
 import urllib.request
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parents[2]
 INPUTS = ROOT / "inputs" / "aoc"
-USER_AGENT = os.environ.get("AOC_USER_AGENT", "CodingPuzzles input fetcher (urllib)")
+
+# Settings come from `.env` in the repo root; variables already set in the environment win.
+load_dotenv(ROOT / ".env")
+USER_AGENT = os.environ.get("AOC_USER_AGENT") or "CodingPuzzles input fetcher (urllib)"
 
 
 def input_path(year: int, day: int) -> Path:
@@ -23,7 +28,7 @@ def fetch_input(year: int, day: int) -> Path:
         return path
     session = os.environ.get("AOC_SESSION")
     if not session:
-        msg = "Set AOC_SESSION to your adventofcode.com session cookie to download inputs."
+        msg = "Set AOC_SESSION in .env to your adventofcode.com session cookie to download inputs."
         raise RuntimeError(msg)
     request = urllib.request.Request(
         f"https://adventofcode.com/{year}/day/{day}/input",

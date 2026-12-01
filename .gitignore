@@ -1,6 +1,9 @@
 # Puzzle inputs - Advent of Code asks not to share them
 inputs/
 
+# Secrets - copy `.env.example` to `.env`
+.env
+
 # Python
 __pycache__
 .venv
