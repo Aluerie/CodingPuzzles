@@ -1,0 +1,47 @@
+line-length = 125
+target-version = "py315"
+src = ["python"]
+
+[lint]
+preview = true
+select = ["ALL"]
+ignore = [
+    # Conflict with the formatter
+    "tab-indentation",
+    "indentation-with-invalid-multiple",
+    "indentation-with-invalid-multiple-comment",
+    "over-indented",
+    "bad-quotes-inline-string",
+    "bad-quotes-multiline-string",
+    "bad-quotes-docstring",
+    "avoidable-escaped-quote",
+    "missing-trailing-comma",
+    "prohibited-trailing-comma",
+    "multi-line-implicit-string-concatenation",
+
+    # Puzzle code: answers get printed, numbers come from the puzzle text, examples are tested with `assert`
+    "print",
+    "magic-value-comparison",
+    "assert",
+
+    # Whole linters - ruff only accepts codes (not names) for these
+    "CPY", # flake8-copyright
+    "D",   # pydocstyle
+    "DOC", # pydoclint
+]
+unfixable = ["line-too-long", "ERA", "unused-noqa"]
+flake8-quotes.inline-quotes = "double"
+
+[lint.per-file-ignores]
+# A freshly generated day doesn't read its input yet.
+"python/aoc/y*/*.py" = ["unused-function-argument"]
+
+[lint.isort]
+combine-as-imports = true
+
+[format]
+preview = true
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"

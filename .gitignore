@@ -1,0 +1,14 @@
+# Puzzle inputs - Advent of Code asks not to share them
+inputs/
+
+# Python
+__pycache__
+.venv
+.ruff_cache
+.pytest_cache
+
+# Rust
+target/
+
+# Windows folder icon
+desktop.ini
