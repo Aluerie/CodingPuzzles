@@ -1,6 +1,9 @@
 [workspace]
 resolver = "3"
 members = ["rust/*"]
+# What `cargo test`/`cargo clippy` run from the repo root. Rustlings is left out: its exercises don't compile
+# until they're solved. Add new solution crates here too.
+default-members = ["rust/aoc", "rust/leetcode"]
 
 [workspace.package]
 edition = "2024"

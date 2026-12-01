@@ -7,5 +7,9 @@ name = "aoc"
 version = "0.1.0"
 
 [[package]]
+name = "exercises"
+version = "0.0.0"
+
+[[package]]
 name = "leetcode"
 version = "0.1.0"
