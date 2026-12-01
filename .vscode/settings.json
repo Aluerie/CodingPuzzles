@@ -1,16 +1,5 @@
 {
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
     "python.testing.pytestEnabled": true,
-    "rust-analyzer.check.command": "clippy",
-    "cSpell.words": [
-        "clippy",
-        "Codewars",
-        "CodinGame",
-        "Cryptopals",
-        "dotenv",
-        "kata",
-        "NeetCode",
-        "Protohackers",
-        "rustlings"
-    ]
+    "rust-analyzer.check.command": "clippy"
 }
